@@ -1,0 +1,129 @@
+.account-container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  .account-card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+
+    .ant-card-head {
+      border-bottom: 1px solid #f0f0f0;
+      padding: 16px 24px;
+
+      .ant-card-head-title {
+        font-size: 18px;
+        font-weight: 500;
+      }
+    }
+
+    .ant-tabs-nav {
+      margin-bottom: 24px;
+    }
+
+    .ant-form {
+      .ant-form-item {
+        margin-bottom: 24px;
+
+        .ant-form-item-label {
+          text-align: right;
+          
+          label {
+            color: rgba(0, 0, 0, 0.85);
+          }
+        }
+
+        .ant-input,
+        .ant-input-password {
+          border-radius: 4px;
+
+          &:hover,
+          &:focus {
+            border-color: #4CAF50;
+          }
+        }
+
+        .ant-input-password {
+          .ant-input {
+            border: none;
+            
+            &:hover,
+            &:focus {
+              border: none;
+            }
+          }
+        }
+      }
+
+      .ant-btn {
+        height: 40px;
+        font-size: 16px;
+        
+        &.ant-btn-primary {
+          background-color: #4CAF50;
+          border-color: #4CAF50;
+          
+          &:hover {
+            background-color: #45a049;
+            border-color: #45a049;
+          }
+        }
+      }
+    }
+  }
+}
+
+.account-page {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 20px;
+
+  .ant-card {
+    margin-bottom: 24px;
+
+    .ant-card-head {
+      border-bottom: none;
+      padding: 16px 24px;
+      
+      .ant-card-head-title {
+        font-size: 18px;
+        font-weight: 600;
+      }
+    }
+
+    .ant-card-body {
+      padding: 24px;
+    }
+  }
+
+  .profile-info {
+    line-height: 2;
+    
+    .ant-typography {
+      margin-right: 8px;
+    }
+  }
+
+  .order-details {
+    padding: 16px;
+    background-color: #fafafa;
+    border-radius: 4px;
+
+    .ant-typography {
+      margin-bottom: 16px;
+    }
+  }
+
+  .ant-table {
+    .ant-tag {
+      margin-right: 0;
+    }
+  }
+
+  .ant-tabs {
+    .ant-tabs-nav {
+      margin-bottom: 24px;
+    }
+  }
+} 

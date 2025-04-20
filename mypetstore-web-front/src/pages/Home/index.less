@@ -1,0 +1,127 @@
+/* Styles removed, will be replaced by Tailwind */ 
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: helvetica, tahoma, arial, verdana, sans-serif;
+  font-size: 12px;
+  color: #333;
+}
+
+.home-container {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #fff;
+
+  // 快速链接
+  .quick-links {
+    background-color: #f5f5f5;
+    padding: 10px 0;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+    
+    a {
+      display: inline-block;
+      color: #0066cc;
+      text-decoration: none;
+      padding: 0 15px;
+      font-size: 14px;
+      border-right: 1px solid #ccc;
+      
+      &:last-child {
+        border-right: none;
+      }
+      
+      &:hover {
+        color: #004499;
+        text-decoration: underline;
+      }
+    }
+  }
+
+  // 欢迎信息
+  .welcome-message {
+    background-color: #f5f5f5;
+    padding: 10px;
+    text-align: center;
+    margin: 10px auto;
+    max-width: 1200px;
+    border: 1px solid #ddd;
+    font-size: 16px;
+    color: #333;
+  }
+
+  // 主要内容区
+  .main-container {
+    display: flex;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+    gap: 40px;
+
+    // 左侧分类列表
+    .sidebar {
+      width: 200px;
+      flex-shrink: 0;
+
+      .category {
+        margin-bottom: 20px;
+
+        .category-item {
+          text-decoration: none;
+          color: inherit;
+          display: flex;
+          align-items: flex-start;
+          gap: 10px;
+          padding: 10px;
+          border: 1px solid #eee;
+          border-radius: 4px;
+          transition: all 0.3s ease;
+
+          &:hover {
+            background-color: #f9f9f9;
+            border-color: #ddd;
+          }
+
+          img {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+          }
+
+          .category-text {
+            h2 {
+              margin: 0;
+              font-size: 14px;
+              color: #333;
+            }
+
+            p {
+              margin: 5px 0 0;
+              font-size: 12px;
+              color: #666;
+            }
+          }
+        }
+      }
+    }
+
+    // 右侧主图
+    .main-image {
+      flex: 1;
+      text-align: center;
+
+      img {
+        max-width: 100%;
+        height: auto;
+      }
+    }
+  }
+}
+
+.welcome-text {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 24px;
+  color: #333;
+} 

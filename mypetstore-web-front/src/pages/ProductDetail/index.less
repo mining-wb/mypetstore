@@ -1,0 +1,135 @@
+.product-detail-container {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #fff;
+  padding-top: 60px; // 为固定定位的 Header 留出空间
+
+  // 分类导航
+  .category-links {
+    background-color: #ccc;
+    padding: 8px;
+    text-align: center;
+    border-bottom: 1px solid #666;
+
+    a {
+      color: #000;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: bold;
+      &:hover {
+        color: #333;
+      }
+    }
+
+    span {
+      color: #666;
+      margin: 0 10px;
+    }
+  }
+
+  // 返回链接
+  .back-link {
+    padding: 10px 20px;
+    background-color: #f5f5f5;
+    border-bottom: 1px solid #ddd;
+
+    a {
+      color: #0066cc;
+      text-decoration: none;
+      font-size: 14px;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  // 产品详情
+  .product-detail {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+
+    .product-info {
+      display: flex;
+      gap: 30px;
+      margin-bottom: 30px;
+      
+      .product-image {
+        width: 300px;
+        flex-shrink: 0;
+        border: 1px solid #eee;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        
+        img {
+          max-width: 100%;
+          max-height: 200px;
+        }
+      }
+      
+      .product-text {
+        flex: 1;
+        
+        h2 {
+          font-size: 24px;
+          color: #333;
+          margin-bottom: 10px;
+        }
+        
+        p {
+          font-size: 16px;
+          color: #666;
+        }
+      }
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      
+      th, td {
+        border: 1px solid #ddd;
+        padding: 8px 12px;
+        text-align: left;
+      }
+      
+      th {
+        background-color: #f2f2f2;
+        font-weight: bold;
+      }
+      
+      tr:nth-child(even) {
+        background-color: #f9f9f9;
+      }
+      
+      tr:hover {
+        background-color: #f0f0f0;
+      }
+      
+      a {
+        color: #0066cc;
+        text-decoration: none;
+        
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+      
+      .add-to-cart {
+        background-color: #5cb85c;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 3px;
+        cursor: pointer;
+        
+        &:hover {
+          background-color: #4cae4c;
+        }
+      }
+    }
+  }
+} 

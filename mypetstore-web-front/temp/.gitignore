@@ -1,0 +1,18 @@
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# Local History for Visual Studio Code
+.history/
+
+# Windows 的隐藏文件
+Desktop.ini
+
+#npm包
+/node_modules/
+
+#输出目录
+/dist/

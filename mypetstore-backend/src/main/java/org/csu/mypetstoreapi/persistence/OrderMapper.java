@@ -1,0 +1,25 @@
+package org.csu.mypetstoreapi.persistence;
+
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import org.apache.ibatis.annotations.*;
+import org.csu.mypetstoreapi.common.CommonResponse;
+import org.csu.mypetstoreapi.entity.Order;
+import org.csu.mypetstoreapi.entity.OrderStatus;
+import org.csu.mypetstoreapi.vo.OrderVO;
+
+import java.util.List;
+@Mapper
+public interface OrderMapper extends BaseMapper<Order> {
+    @Select("SELECT * FROM orderstatus WHERE orderid IN (SELECT orderid FROM orders WHERE userid = #{username})")
+    List<OrderStatus> getOrdersByUsername(String username);
+    @Update("UPDATE orders SET status='COMPLETED' WHERE orderid= #{orderid} AND userid= #{username}")
+    void updateOrder(String username, int orderid);
+    @Select("SELECT * FROM orders WHERE orderid= #{orderid} AND userid= #{username}")
+    Order getOrdersByID(String username, int orderid);
+    @Delete("DELETE FROM orders WHERE orderid= #{orderid} AND userid= #{username}")
+    void deleteOrder(String username, int orderid);
+    @Select("SELECT MAX(orderid) AS max_orderid FROM orders WHERE userid= #{username}")
+    int getMaxId(String username);
+    @Update("UPDATE orderstatus SET status='COMPLETED' WHERE orderid IN (SELECT orderid FROM orders WHERE userid= #{username})")
+    void updateOrderStatus(String username);
+}

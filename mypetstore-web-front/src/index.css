@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Keep minimal base styles or remove if Ant Design handles them */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Removed display: flex; place-items: center; */
+}
+
+/* :root color/background styles removed, handled by components/Tailwind */
+
+/* Keep link styles or let Tailwind/Antd handle */
+a {
+  font-weight: 500;
+  /* color: #646cff; */ /* Let components define link color */
+  text-decoration: inherit;
+}
+a:hover {
+  /* color: #535bf2; */ /* Let components define link hover color */
+}
+
+/* Keep or remove base h1 styles */
+/* h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+} */
+
+/* Keep or remove base button styles */
+/* button {...} */
+
+/* Keep code styles */
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
