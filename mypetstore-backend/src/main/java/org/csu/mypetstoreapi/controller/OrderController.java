@@ -73,7 +73,16 @@ public class OrderController{
     @ResponseBody
     public CommonResponse<List<OrderStatus>> getOrders(@RequestAttribute String username){
         logger.info("获取用户订单列表, 用户名: {}", username);
-        return orderService.getOrdersByUsername(username);
+        CommonResponse<List<OrderStatus>> response = orderService.getOrdersByUsername(username);
+        
+        // 额外日志记录查询结果
+        if (response.isSuccess() && response.getData() != null) {
+            logger.info("成功获取到用户 {} 的 {} 个订单", username, response.getData().size());
+        } else {
+            logger.info("用户 {} 没有订单记录或查询失败: {}", username, response.getMsg());
+        }
+        
+        return response;
     }
     //获取订单
     @GetMapping("/orders/{orderId}")
