@@ -122,7 +122,21 @@ public class OrderServiceImpl implements OrderService {
             //insertOrderStatus
             OrderStatus orderStatus = new OrderStatus();
             orderStatus.setOrderId(order.getOrderId());
-            orderStatus.setLineNum(order.getLineItems() != null ? order.getLineItems().size() : 0);
+            
+            // 检查该订单ID是否已存在订单状态记录
+            int orderCount = OrderStatusMapper.countByOrderId(order.getOrderId());
+            Integer maxLineNum = OrderStatusMapper.getMaxLineNumByOrderId(order.getOrderId());
+            
+            // 如果已存在，就使用最大行号+1作为新的行号
+            if (orderCount > 0 && maxLineNum != null) {
+                orderStatus.setLineNum(maxLineNum + 1);
+                logger.info("订单 {} 已有状态记录，使用新的行号: {}", order.getOrderId(), maxLineNum + 1);
+            } else {
+                // 否则使用1作为默认行号
+                orderStatus.setLineNum(1);
+                logger.info("订单 {} 无状态记录，使用默认行号: 1", order.getOrderId());
+            }
+            
             orderStatus.setTimeStamp(new java.sql.Date(System.currentTimeMillis()));
             orderStatus.setStatus(order.getStatus() != null ? order.getStatus() : "P");
             
