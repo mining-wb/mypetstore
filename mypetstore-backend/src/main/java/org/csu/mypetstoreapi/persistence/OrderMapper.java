@@ -19,7 +19,7 @@ public interface OrderMapper extends BaseMapper<Order> {
     @Delete("DELETE FROM orders WHERE orderid= #{orderid} AND userid= #{username}")
     void deleteOrder(String username, int orderid);
     @Select("SELECT MAX(orderid) AS max_orderid FROM orders WHERE userid= #{username}")
-    int getMaxId(String username);
+    Integer getMaxId(String username);
     @Update("UPDATE orderstatus SET status='COMPLETED' WHERE orderid IN (SELECT orderid FROM orders WHERE userid= #{username})")
     void updateOrderStatus(String username);
 }
