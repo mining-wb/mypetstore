@@ -10,7 +10,11 @@ import org.csu.mypetstoreapi.vo.OrderVO;
 import java.util.List;
 @Mapper
 public interface OrderMapper extends BaseMapper<Order> {
-    @Select("SELECT o.orderid, os.linenum, os.timestamp, os.status FROM orders o JOIN orderstatus os ON o.orderid = os.orderid WHERE o.userid = #{username} ORDER BY o.orderid DESC")
+    @Select("SELECT o.orderid, MIN(os.linenum) as linenum, MAX(os.timestamp) as timestamp, MAX(os.status) as status " +
+            "FROM orders o JOIN orderstatus os ON o.orderid = os.orderid " +
+            "WHERE o.userid = #{username} " +
+            "GROUP BY o.orderid " +
+            "ORDER BY o.orderid DESC")
     List<OrderStatus> getOrdersByUsername(String username);
     @Update("UPDATE orders SET status='COMPLETED' WHERE orderid= #{orderid} AND userid= #{username}")
     void updateOrder(String username, int orderid);
