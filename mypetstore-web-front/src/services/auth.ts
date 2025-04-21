@@ -126,51 +126,32 @@ export const login = async (username: string, password: string): Promise<User | 
     
     console.log('登录响应:', response.data);
     
-    if (response.data.code === 0 || response.data.status === 0) {
-      // 如果响应成功但没有返回用户数据，我们可以创建一个基本用户对象
-      if (!response.data.data) {
-        // 使用请求中的用户名创建一个简单的用户对象
-        const user = {
-          username: username,
-          email: '',
-          firstName: '',
-          lastName: '',
-        };
-        
-        // 尝试从后端获取更多用户信息
-        try {
-          const userInfoResponse = await api.post('/account/get_loginin_account_info');
-          console.log('获取用户信息响应:', userInfoResponse.data);
-          
-          if (userInfoResponse.data.code === 0 && userInfoResponse.data.data) {
-            const userData = userInfoResponse.data.data;
-            user.email = userData.email || '';
-            user.firstName = userData.firstName || '';
-            user.lastName = userData.lastName || '';
-          }
-        } catch (infoError) {
-          console.error('获取用户详细信息失败:', infoError);
-        }
-        
-        // 存储用户信息到localStorage
-        localStorage.setItem('user', JSON.stringify(user));
-        return user;
+    // 检查响应是否包含有效数据
+    if (response.data && (response.data.code === 0 || response.data.status === 0)) {
+      // 只有当响应中包含有效数据时才认为登录成功
+      const userData = response.data.data;
+      
+      // 如果响应中没有用户数据，则认为登录失败
+      if (!userData) {
+        console.error('登录响应成功但未返回用户数据');
+        message.error('登录失败：服务器未返回用户数据');
+        return null;
       }
       
-      const data = response.data.data;
-      if (data) {
-        const user = {
-          username: data.username,
-          email: data.email,
-          firstName: data.firstName,
-          lastName: data.lastName,
-        };
-        // 存储用户信息到localStorage
-        localStorage.setItem('user', JSON.stringify(user));
-        return user;
-      }
+      const user = {
+        username: userData.username,
+        email: userData.email || '',
+        firstName: userData.firstName || '',
+        lastName: userData.lastName || '',
+      };
+      
+      // 存储用户信息到localStorage
+      localStorage.setItem('user', JSON.stringify(user));
+      return user;
     }
-    message.error(response.data.message || '登录失败，请检查用户名和密码');
+    
+    // 显示错误信息
+    message.error(response.data.message || response.data.msg || '登录失败，请检查用户名和密码');
     return null;
   } catch (error: any) {
     console.error('登录错误详情:', error);
@@ -182,7 +163,7 @@ export const login = async (username: string, password: string): Promise<User | 
     } else {
       console.error('错误消息:', error.message);
     }
-    message.error('登录失败，请检查用户名和密码');
+    message.error('登录失败，请检查用户名和密码或网络连接');
     return null;
   }
 };
