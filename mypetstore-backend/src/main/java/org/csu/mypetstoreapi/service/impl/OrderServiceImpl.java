@@ -74,9 +74,10 @@ public class OrderServiceImpl implements OrderService {
         logger.info("开始创建订单，用户名: {}", username);
         
         try {
-            Integer max = OrderMapper.getMaxId(username);
-            logger.info("查询到当前最大订单ID: {}", max);
-            int ID = (max == null) ? 1 : max + 1;
+            // 获取全局最大订单ID，而不是用户特定的最大订单ID
+            Integer globalMax = OrderMapper.getGlobalMaxId();
+            logger.info("查询到当前全局最大订单ID: {}", globalMax);
+            int ID = (globalMax == null) ? 1 : globalMax + 1;
             order.setOrderId(ID);
             
             logger.info("设置新订单ID: {}", ID);
