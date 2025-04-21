@@ -55,11 +55,13 @@ const Account: React.FC = () => {
       if (user?.username) {
         setLoading(true);
         try {
+          console.log("开始获取用户订单数据, 用户名:", user.username);
           const response = await orderApi.getUserOrders();
+          console.log("API返回原始响应:", response);
           
           if (response && response.data) {
             const orderData = Array.isArray(response.data) ? response.data : [];
-            console.log('订单数据:', orderData);
+            console.log('处理后的订单数据:', orderData);
             setOrders(orderData);
           } else {
             console.error('获取订单数据格式异常:', response);

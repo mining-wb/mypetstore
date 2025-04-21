@@ -268,6 +268,10 @@ export const orderApi = {
     if (!username) {
       return Promise.reject(new Error('用户未登录'));
     }
+    
+    console.log("调用真实API获取用户订单, 用户名:", username);
+    
+    // 确保使用真实的API端点
     return api.get('/order/orders', {
       headers: {
         'X-User-Name': username,
