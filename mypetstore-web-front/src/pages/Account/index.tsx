@@ -117,8 +117,7 @@ const Account: React.FC = () => {
     {
       title: '订单号',
       dataIndex: 'orderId',
-      key: 'orderId',
-      render: (_: any, _record: any, index: number) => index + 1
+      key: 'orderId'
     },
     {
       title: '下单时间',
@@ -343,7 +342,7 @@ const Account: React.FC = () => {
                 <Table
                   columns={columns}
                   dataSource={orders || []}
-                  rowKey="orderId"
+                  rowKey={(record) => `${record.orderId}_${record.lineNum}`}
                   pagination={{ pageSize: 10 }}
                   locale={{ emptyText: '暂无订单' }}
                 />
